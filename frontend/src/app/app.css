@@ -1,0 +1,60 @@
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 20px 32px;
+  background: #ffd21f;
+}
+header h1 { margin: 0; font-size: 1.6rem; font-weight: 800; }
+header p { margin: 0; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 32px; }
+.message { font-size: 1.1rem; }
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+article {
+  --couleur: #15803d;
+  padding: 20px;
+  border-radius: 6px;
+  background: #ffffff;
+  text-align: center;
+}
+article.orange { --couleur: #b45309; }
+article.rouge { --couleur: #c81e1e; background: #ffe4e1; }
+
+.plaque {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 14px 4px 10px;
+  border: 2px solid #1b1b1b;
+  border-left: 14px solid #1d4ed8;
+  border-radius: 5px;
+  background: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.compteur { position: relative; max-width: 190px; margin: 20px auto 0; }
+.compteur svg { display: block; width: 100%; }
+.compteur path { fill: none; stroke-width: 10; }
+.fond { stroke: #dcdedb; }
+.aiguille { stroke: var(--couleur); transition: stroke-dasharray 0.6s; }
+
+.temperature {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.temperature small { font-size: 1rem; font-weight: 600; }
+
+.etat { margin: 16px 0 4px; color: var(--couleur); font-size: 1.1rem; font-weight: 700; }
+.heure { margin: 0; color: #555b57; font-size: 0.85rem; }

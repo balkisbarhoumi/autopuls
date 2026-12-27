@@ -1,0 +1,42 @@
+<header>
+  <h1>AutoPuls</h1>
+  <p>Suivi de la flotte en direct</p>
+</header>
+
+<main>
+  @if (panne()) {
+    <p class="message">Le serveur ne r&eacute;pond pas. Spring Boot est-il allum&eacute; ?</p>
+  }
+
+  <div class="grille">
+    @for (v of voitures(); track v.voiture) {
+      <article [class]="v.couleur | lowercase">
+        <h2 class="plaque">AP 00{{ v.voiture }}</h2>
+
+        <div class="compteur">
+          <svg viewBox="0 0 120 66" aria-hidden="true">
+            <path class="fond" d="M10 60 A50 50 0 0 1 110 60" />
+            <path
+              class="aiguille"
+              d="M10 60 A50 50 0 0 1 110 60"
+              pathLength="100"
+              [style.stroke-dasharray]="((v.temperature - 60) / 60) * 100 + ' 200'"
+            />
+          </svg>
+          <p class="temperature">{{ v.temperature }}<small>&deg;C</small></p>
+        </div>
+
+        <p class="etat">
+          @switch (v.couleur) {
+            @case ('ROUGE') { Danger, au garage }
+            @case ('ORANGE') { &Agrave; surveiller }
+            @default { Tout va bien }
+          }
+        </p>
+        <p class="heure">Mesure re&ccedil;ue &agrave; {{ v.recueLe | date: 'HH:mm:ss' }}</p>
+      </article>
+    } @empty {
+      <p class="message">Aucune mesure. Lancez le simulateur.</p>
+    }
+  </div>
+</main>
