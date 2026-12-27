@@ -4,3 +4,18 @@ services:
     container_name: autopuls-kafka
     ports:
       - "9092:9092"
+
+  db:
+    image: postgres:16
+    container_name: autopuls-db
+    environment:
+      POSTGRES_DB: autopuls
+      POSTGRES_USER: autopuls
+      POSTGRES_PASSWORD: autopuls
+    ports:
+      - "5434:5432"
+    volumes:
+      - autopuls-data:/var/lib/postgresql/data
+
+volumes:
+  autopuls-data:

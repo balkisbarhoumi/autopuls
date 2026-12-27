@@ -1,16 +1,23 @@
+import json
 import random
 import time
 
-for mesure in range(1, 11):
-    voiture = random.randint(1, 5)
-    temperature = random.randint(80, 115)
+from confluent_kafka import Producer
 
-    if temperature >= 110:
-        etat = "ROUGE"
-    elif temperature >= 100:
-        etat = "ORANGE"
-    else:
-        etat = "VERT"
+producer = Producer({"bootstrap.servers": "localhost:9092"})
 
-    print(f"Voiture {voiture} : {temperature} degres -> {etat}")
+for numero in range(1, 11):
+    mesure = {
+        "voiture": random.randint(1, 5),
+        "temperature": random.randint(80, 115)
+    }
+
+    producer.produce("mesures", json.dumps(mesure))
+    print(f"Pose sur le tapis : {mesure}")
     time.sleep(1)
+
+restants = producer.flush(10)
+if restants == 0:
+    print("Tout est arrive dans Kafka")
+else:
+    print(f"Probleme : {restants} messages pas envoyes")

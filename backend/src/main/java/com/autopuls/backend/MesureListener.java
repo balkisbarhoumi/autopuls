@@ -8,17 +8,19 @@ import tools.jackson.databind.json.JsonMapper;
 public class MesureListener {
 
     private final JsonMapper mapper;
+    private final MesureRepository repository;
 
-    public MesureListener(JsonMapper mapper) {
+    public MesureListener(JsonMapper mapper, MesureRepository repository) {
         this.mapper = mapper;
+        this.repository = repository;
     }
 
     @KafkaListener(topics = "mesures")
     public void lire(String message) {
         Mesure mesure = mapper.readValue(message, Mesure.class);
         String couleur = choisirCouleur(mesure.temperature());
-        System.out.println("Voiture " + mesure.voiture() + " : "
-                + mesure.temperature() + " degres -> " + couleur);
+        repository.save(new MesureRangee(mesure.voiture(), mesure.temperature(), couleur));
+        System.out.println("Rangee : voiture " + mesure.voiture() + " -> " + couleur);
     }
 
     private String choisirCouleur(int temperature) {
