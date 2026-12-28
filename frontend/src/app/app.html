@@ -10,7 +10,7 @@
 
   <div class="grille">
     @for (v of voitures(); track v.voiture) {
-      <article [class]="v.couleur | lowercase">
+      <article [class]="v.couleur | lowercase" [class.prevision]="v.couleur === 'VERT' && (v.risque ?? 0) >= 70">
         <h2 class="plaque">AP 00{{ v.voiture }}</h2>
 
         <div class="compteur">
@@ -30,8 +30,11 @@
           @switch (v.couleur) {
             @case ('ROUGE') { Danger, au garage }
             @case ('ORANGE') { &Agrave; surveiller }
-            @default { Tout va bien }
+            @default { {{ (v.risque ?? 0) >= 70 ? 'Panne probable' : 'Tout va bien' }} }
           }
+        </p>
+        <p class="risque">
+          Risque de panne : <strong>{{ v.risque === null ? 'inconnu' : v.risque + ' %' }}</strong>
         </p>
         <p class="heure">Mesure re&ccedil;ue &agrave; {{ v.recueLe | date: 'HH:mm:ss' }}</p>
       </article>

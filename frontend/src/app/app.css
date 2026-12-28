@@ -26,6 +26,7 @@ article {
   text-align: center;
 }
 article.orange { --couleur: #b45309; }
+article.prevision { --couleur: #6d28d9; background: #efe7fd; }
 article.rouge { --couleur: #c81e1e; background: #ffe4e1; }
 
 .plaque {
@@ -57,4 +58,5 @@ article.rouge { --couleur: #c81e1e; background: #ffe4e1; }
 .temperature small { font-size: 1rem; font-weight: 600; }
 
 .etat { margin: 16px 0 4px; color: var(--couleur); font-size: 1.1rem; font-weight: 700; }
+.risque { margin: 0 0 8px; }
 .heure { margin: 0; color: #555b57; font-size: 0.85rem; }
