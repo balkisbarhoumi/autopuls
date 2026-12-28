@@ -1,5 +1,7 @@
 # AutoPuls
 
+[![CI](https://github.com/balkisbarhoumi/autopuls/actions/workflows/ci.yml/badge.svg)](https://github.com/balkisbarhoumi/autopuls/actions/workflows/ci.yml)
+
 AutoPuls surveille une flotte de voitures en direct et signale les pannes **avant** qu'elles arrivent. Une voiture encore « verte » passe en violet dès que l'IA voit sa température monter anormalement.
 
 Projet personnel d'architecture événementielle, réalisé avec Kafka, Spring Boot, Angular et Python.
@@ -40,7 +42,7 @@ flowchart LR
 | Base de données | PostgreSQL 16 |
 | IA | Python, scikit-learn (Random Forest) |
 | Frontend | Angular 22, TypeScript |
-| Outils | Docker Compose, Git |
+| Outils | Docker Compose, GitHub Actions, Git |
 
 ## Résultats de l'IA
 
@@ -77,7 +79,6 @@ L'écran s'ouvre sur http://localhost:4200. Le script `demarrer.ps1` est prévu 
 
 ## Prochaines étapes
 
-- Tests automatiques du backend et de l'IA avec GitHub Actions
 - WebSocket, pour que le serveur prévienne l'écran dès qu'une mesure arrive
 
 ## Autrice
